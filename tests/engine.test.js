@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const calc=require('../assets/js/engine');for(const [s,n] of [['2+3*4',14],['(2+3)*4',20],['1-1',0],['-2*-3',6],['50%',.5],['0.1+0.2',.3],['1e-7*2',2e-7],['2,5+1',3.5]])assert.equal(calc(s),n);for(const s of ['1/0','2+','(2','alert(1)','2  + x',''])assert.throws(()=>calc(s));console.log('14 casos aprovados');

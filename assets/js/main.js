@@ -1,0 +1,10 @@
+/* StormCalc — interface, GPL-3.0. */
+const display = document.querySelector('#display');
+const status = document.querySelector('#status');
+const historyList = document.querySelector('#history');
+let history = [];
+try { const saved = JSON.parse(localStorage.getItem('stormcalc-history') || '[]'); if(Array.isArray(saved)) history = saved.filter(x=>x && typeof x.expression==='string' && typeof x.result==='string').slice(0,20); } catch {}
+function renderHistory(){ historyList.replaceChildren(); for(const item of history){const li=document.createElement('li'), b=document.createElement('button'); b.textContent=`${item.expression} = ${item.result}`; b.addEventListener('click',()=>{display.value=item.result;display.focus();});li.append(b);historyList.append(li);} try{localStorage.setItem('stormcalc-history',JSON.stringify(history));}catch{} }
+function action(key){if(key==='AC'){display.value='';status.textContent='Pronto para calcular';}else if(key==='⌫'){display.value=display.value.slice(0,-1);}else if(key==='='){try{const expression=display.value;const result=String(calculate(expression));history.unshift({expression,result});history=history.slice(0,20);display.value=result;status.textContent='Resultado calculado';renderHistory();}catch(e){status.textContent=e.message;}}else if(display.value.length<500){display.value+=({'×':'*','÷':'/'}[key]||key);}display.focus();}
+for(const key of ['AC','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','-','%','0','.','+','=']){const b=document.createElement('button');b.textContent=key;if(key==='='){b.className='equal';b.style.gridColumn='span 4';}if(key==='⌫')b.setAttribute('aria-label','Apagar último caractere');b.addEventListener('click',()=>action(key));document.querySelector('#keys').append(b);}
+display.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();action(e.key==='Enter'?'=':'AC');}});document.querySelector('#clear-history').addEventListener('click',()=>{history=[];renderHistory();});renderHistory();
