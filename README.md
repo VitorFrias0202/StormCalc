@@ -10,5 +10,5 @@ Abra `index.html` no navegador. Para testar o motor aritmético, execute `node t
 - Histórico local dos últimos 20 cálculos, reutilização e limpeza.
 - Tratamento de zero, expressões inválidas e divisão por zero.
 
-## Licença
-GPL-3.0. Consulte o arquivo LICENSE. Testes do motor disponíveis; interface ainda não validada em navegador real.
+
+
