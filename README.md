@@ -18,7 +18,3 @@ Para executar os testes do motor de cálculo, com o Node.js instalado:
 ```bash
 node tests/engine.test.js
 ```
-
-## Licença
-
-[GPL-3.0](LICENSE).
