@@ -1,5 +1,7 @@
 # StormCalc
 
+Projeto de portfólio da iniciativa [SandStorm Dev Solutions](https://vitor-frias-portfolio.leaflessgnome512.chatgpt.site).
+
 Calculadora web feita com HTML, CSS e JavaScript, sem bibliotecas externas.
 
 ## Funcionalidades
